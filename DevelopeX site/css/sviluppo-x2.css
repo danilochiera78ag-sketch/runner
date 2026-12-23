@@ -1,0 +1,280 @@
+:root {
+  --x2-yellow: #ffd800;
+}
+
+.x2-page {
+  background: #090909;
+  color: #f4f4ef;
+}
+
+.x2-hero {
+  min-height: 520px;
+  display: grid;
+  align-items: end;
+  padding: 120px max(24px, calc((100% - 1180px) / 2)) 54px;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 5, .96) 0%, rgba(5, 5, 5, .68) 58%, rgba(5, 5, 5, .2) 100%),
+    linear-gradient(135deg, #252824, #111 58%, #3b3d37);
+  border-bottom: 1px solid #30342f;
+}
+
+.x2-hero h1 {
+  max-width: 900px;
+  margin: 12px 0 18px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(64px, 10vw, 118px);
+  line-height: .82;
+  text-transform: uppercase;
+}
+
+.x2-hero h1 span,
+.x2-title-accent { color: var(--x2-yellow); }
+
+.x2-hero p {
+  max-width: 650px;
+  color: #b4b8af;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.x2-section {
+  width: min(1180px, calc(100% - 48px));
+  margin: 72px auto;
+}
+
+.x2-heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.x2-heading h2 {
+  margin: 10px 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: .9;
+}
+
+.x2-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(100px, 1fr));
+  gap: 8px;
+}
+
+.x2-summary div {
+  padding: 14px;
+  background: #111310;
+  border-left: 2px solid var(--x2-yellow);
+}
+
+.x2-summary strong,
+.x2-summary span { display: block; }
+.x2-summary strong { color: var(--x2-yellow); font-family: "Barlow Condensed", sans-serif; font-size: 32px; }
+.x2-summary span { color: #aeb3a8; font-size: 10px; text-transform: uppercase; }
+
+.x2-console {
+  display: grid;
+  grid-template-columns: 1fr 180px auto;
+  align-items: center;
+  gap: 18px;
+  margin: 0 auto 72px;
+  width: min(1180px, calc(100% - 48px));
+  padding: 18px;
+  background: #101210;
+  border: 1px solid #30342f;
+}
+
+.x2-console progress { width: 100%; height: 8px; accent-color: var(--x2-yellow); }
+.x2-console strong { display: block; margin-top: 5px; font-family: "Barlow Condensed", sans-serif; font-size: 28px; }
+.x2-console-actions { display: flex; gap: 8px; }
+.x2-console-actions button,
+.x2-save-button,
+.x2-remove-button {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--x2-yellow);
+  background: var(--x2-yellow);
+  color: #090909;
+  font-weight: 900;
+  cursor: pointer;
+}
+.x2-console-actions button:disabled { opacity: .45; cursor: not-allowed; }
+
+.x2-program-grid {
+  display: grid;
+  gap: 26px;
+}
+
+.x2-day {
+  overflow: hidden;
+  background: #101210;
+  border: 1px solid #30342f;
+}
+
+.x2-day:nth-child(1) { --x2-day-accent: #ffd800; --x2-day-surface: #17160e; }
+.x2-day:nth-child(2) { --x2-day-accent: #63d8c4; --x2-day-surface: #0e1917; }
+.x2-day:nth-child(3) { --x2-day-accent: #ff8875; --x2-day-surface: #1a1211; }
+
+.x2-day-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: end;
+  padding: 24px 28px;
+  border-top: 4px solid var(--x2-day-accent);
+  border-bottom: 1px solid #30342f;
+  background: var(--x2-day-surface);
+}
+
+.x2-day-header .tag { color: var(--x2-day-accent); }
+
+.x2-day-header h3 {
+  margin: 8px 0 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.x2-day-header p {
+  max-width: 430px;
+  margin: 0;
+  color: #adb2a7;
+  text-align: right;
+}
+
+.x2-exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+}
+
+.x2-exercise-grid .exercise-card {
+  min-height: 280px;
+}
+
+.x2-exercise-grid .exercise-media {
+  min-height: 280px;
+}
+
+.x2-exercise-grid .exercise-copy {
+  display: block;
+  min-height: 280px;
+}
+
+.x2-exercise-grid .exercise-copy p {
+  margin: 8px 0;
+}
+
+.x2-exercise-grid .exercise-copy .exercise-dose {
+  margin: 0 0 12px;
+}
+
+.x2-exercise-grid + .x2-table-wrap { display: none; }
+
+.x2-table-wrap { overflow-x: auto; }
+.x2-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.x2-table th,
+.x2-table td {
+  padding: 13px 14px;
+  border-right: 1px solid #292c28;
+  border-bottom: 1px solid #292c28;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.x2-table th {
+  background: #171916;
+  color: var(--x2-yellow);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.x2-table td strong { display: block; margin-bottom: 4px; font-size: 14px; }
+.x2-table td small { color: #aeb3a8; }
+
+.x2-guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.x2-guide {
+  min-height: 180px;
+  padding: 24px;
+  background: #101210;
+  border: 1px solid #30342f;
+}
+
+.x2-guide h3 {
+  margin: 0 0 12px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 30px;
+}
+
+.x2-guide p,
+.x2-guide li { color: #adb2a7; line-height: 1.65; }
+.x2-guide ul { margin: 0; padding-left: 18px; }
+
+.x2-load-table { width: 100%; border-collapse: collapse; }
+.x2-load-table th,
+.x2-load-table td { padding: 12px; border: 1px solid #30342f; text-align: left; }
+.x2-load-table th { color: var(--x2-yellow); background: #171916; }
+
+@media (max-width: 900px) {
+  .x2-exercise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .x2-heading,
+  .x2-console { grid-template-columns: 1fr; }
+  .x2-summary { width: 100%; }
+  .x2-console-actions { width: 100%; }
+  .x2-console-actions button { flex: 1; }
+}
+
+@media (max-width: 620px) {
+  .x2-exercise-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .x2-exercise-grid .exercise-card {
+    grid-template-columns: 1fr;
+  }
+
+  .x2-exercise-grid .exercise-media,
+  .x2-exercise-grid .exercise-media img {
+    min-height: 210px;
+  }
+
+  .x2-exercise-grid .exercise-copy {
+    min-height: 0;
+  }
+
+  .x2-hero { min-height: 420px; padding: 100px 20px 38px; }
+  .x2-section,
+  .x2-console { width: min(100% - 32px, 1180px); }
+  .x2-section { margin: 48px auto; }
+  .x2-heading { display: block; }
+  .x2-summary { grid-template-columns: 1fr 1fr 1fr; margin-top: 20px; }
+  .x2-summary div { min-width: 0; padding: 10px; }
+  .x2-day-header { display: block; padding: 20px; }
+  .x2-day-header p { margin-top: 12px; text-align: left; }
+  .x2-guides { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  .x2-page .navbar { gap: 8px; }
+  .x2-page .language-picker { margin-right: 0; }
+}

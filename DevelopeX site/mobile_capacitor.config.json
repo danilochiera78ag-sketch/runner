@@ -1,0 +1,8 @@
+{
+  "appId": "com.developex.running",
+  "appName": "DevelopeX Running",
+  "webDir": "www",
+  "android": {
+    "useLegacyBridge": true
+  }
+}

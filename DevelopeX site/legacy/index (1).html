@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111820">
+    <meta name="robots" content="index,follow">
+
+    <meta name="description"
+          content="Danilo Chiera, Personal Trainer: allenamenti individuali in palestra, a domicilio e all'aperto, insieme al percorso progressivo SviluppoX.">
+    <link rel="canonical" href="https://www.developex.it/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="DevelopeX | Danilo Chiera - Personal Trainer">
+    <meta property="og:description" content="Allenamento personale e percorso digitale SviluppoX.">
+    <meta property="og:url" content="https://www.developex.it/">
+    <meta property="og:image" content="https://www.developex.it/images/danilohero.jpeg">
+    <meta property="og:image:alt" content="Danilo Chiera, Personal Trainer DevelopeX">
+    <meta property="og:site_name" content="DevelopeX">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DevelopeX | Danilo Chiera - Personal Trainer">
+    <meta name="twitter:description" content="Allenamento personale e percorso digitale SviluppoX.">
+    <meta name="twitter:image" content="https://www.developex.it/images/danilohero.jpeg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Danilo Chiera",
+      "jobTitle": "Personal Trainer",
+      "url": "https://www.developex.it/",
+      "sameAs": ["https://www.instagram.com/danilo_chiera_pt/"],
+      "description": "Personal Trainer e ideatore del percorso digitale SviluppoX.",
+      "knowsAbout": ["Personal Training", "Allenamento a corpo libero", "Progressione fisica"]
+    }
+    </script>
+
+    <title>DevelopeX | Danilo Chiera - Personal Trainer</title>
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Fogli di stile -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/superset.css">
+
+    
+
+    <style>
+      .nav-running { color: var(--accent, #b7f34a); font-weight: 700; }
+      .nav-running:hover { opacity: .8; }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER E MENU -->
+<header class="header" id="header">
+
+    <nav class="navbar container" aria-label="Navigazione principale">
+
+        <!-- LOGO -->
+        <a href="#home" class="logo">
+            <img
+                src="images/logodevelex.png"
+                alt="DevelopeX Spartan Logo"
+                class="logo-icon"
+                style="height: 60px; width: auto; vertical-align: middle; margin-right: 8px;"
+            >
+            <span class="logo-name">Develope<span>X</span></span>
+        </a>
+
+        <!-- SELETTORE LINGUA FUORI DAL MENU -->
+        <div class="language-picker">
+            <label for="language-select" class="sr-only">
+                Seleziona la lingua
+            </label>
+
+            <select id="language-select" aria-label="Seleziona la lingua">
+                <option value="it">IT</option>
+                <option value="en">EN</option>
+                <option value="de">DE</option>
+                <option value="fr">FR</option>
+            </select>
+        </div>
+
+        <!-- PULSANTE MENU MOBILE -->
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Apri il menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+        >
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- MENU DI NAVIGAZIONE -->
+        <div class="nav-menu" id="nav-menu">
+
+            <a href="#home" data-i18n="nav_home">Home</a>
+
+            <a href="#services" data-i18n="nav_services">Servizi</a>
+
+            <a href="running.html" class="nav-running">Running</a>
+
+            <a href="#method" data-i18n="nav_method">Il metodo</a>
+
+            <a href="#gallery" data-i18n="nav_sviluppox">SviluppoX</a>
+
+            <a href="#scheda-x">Scheda X</a>
+
+
+            <a href="#about" data-i18n="nav_about">Chi sono</a>
+
+            <a href="#credentials" data-i18n="nav_credentials">Formazione</a>
+
+            <a href="#contact" class="nav-cta" data-i18n="nav_contact">
+                Contattami
+            </a>
+
+            <button type="button" class="account-button" data-account-open>Accedi</button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+   <main>
+    <!-- HERO -->
+    <section class="hero-premium" id="home">
+
+        <!-- Immagine di sfondo -->
+        <div class="hero-background">
+            <img
+                src="images/danilohero.jpeg"
+                alt="Danilo, personal trainer"
+                class="hero-background-image"
+                fetchpriority="high"
+                decoding="async"
+            >
+        </div>
+
+        <!-- Overlay cinematografico -->
+        <div class="hero-overlay"></div>
+
+        <!-- Texture sottile -->
+        <div class="hero-grain"></div>
+
+        <!-- Contenitore principale del contenuto -->
+        <div class="hero-inner">
+            <div class="hero-content">
+
+                <!-- Eyebrow opzionale (puoi rimuoverlo o personalizzarlo) -->
+                <div class="hero-eyebrow">
+                    <span class="hero-status-dot"></span>
+                    <span data-i18n="hero_cover_coaching">PROFESSIONAL COACHING</span>
+                </div>
+
+                <!-- Titolo -->
+                <h1 class="hero-title">
+                    <span class="hero-title-line hero-title-name" data-i18n="hero_cover_body">IL TUO CORPO.</span>
+                    <span class="hero-title-line hero-title-role" data-i18n="hero_cover_potential">IL TUO POTENZIALE.</span>
+                    <span class="hero-title-line" data-i18n="hero_cover_path">IL TUO PERCORSO.</span>
+                </h1>
+
+                <p class="hero-description" data-i18n="hero_cover_description">
+                    Sono Danilo Chiera, Personal Trainer. Ti accompagno in un percorso di allenamento costruito sui tuoi obiettivi, sulle tue capacità e sui tuoi progressi.
+                </p>
+
+                <!-- Divisore Lime -->
+                <div class="hero-divider">
+                    <span></span>
+                </div>
+
+                <!-- Bottoni -->
+                <div class="hero-actions reveal">
+                    <a href="#contact" class="hero-button hero-button-primary">
+                        <span data-i18n="hero_button">INIZIA IL TUO PERCORSO</span>
+                        <span class="hero-button-arrow">↗</span>
+                    </a>
+
+                    <a href="sviluppo-x-casa.html" class="hero-button hero-button-secondary">
+                        <span data-i18n="hero_secondary">SCOPRI SVILUPPOX</span>
+                    </a>
+                </div>
+
+                <!-- Highlights in basso (Opzionali, inclusi nel tuo CSS) -->
+              <div class="hero-highlights reveal">
+
+    <div class="hero-highlight">
+        
+        <span class="hero-highlight-label" data-i18n="hero_experience_label">
+            ESPERIENZA
+        </span>
+    </div>
+
+    <div class="hero-highlight">
+       
+        <span class="hero-highlight-label" data-i18n="hero_results_label">
+            RISULTATI
+        </span>
+    </div>
+
+</div>
+
+            </div>
+        </div>
+
+        <!-- Indicatore di scorrimento -->
+        <a href="#about" class="hero-scroll">
+            <span class="hero-scroll-line"></span>
+            <span data-i18n="scroll_text">SCORRI PER SCOPRIRE</span>
+        </a>
+
+        <!-- Indice decorativo -->
+        <div class="hero-index">01</div>
+
+    </section>
+
+
+
+
+<!-- =========================================
+     SERVIZI — DANILO PERSONAL TRAINER
+========================================= -->
+
+<section class="services-premium section" id="services">
+
+    <div class="container">
+
+        <div class="services-heading reveal">
+
+            <div>
+                <span class="services-eyebrow" data-i18n="services_tag">
+                    01 / I MIEI SERVIZI
+                </span>
+
+                <h2 class="services-title">
+                    <span data-i18n="services_title_start_2">ALLENATI.</span><br>
+                    <span class="accent" data-i18n="services_title_accent_2">EVOLVI.</span>
+                </h2>
+            </div>
+
+            <p class="services-intro" data-i18n="services_intro">
+                Ogni persona ha obiettivi diversi.
+                Troviamo insieme il percorso di allenamento
+                più adatto a te.
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <!-- SERVIZIO 1 -->
+            <article class="service-card reveal">
+
+                <div class="service-image">
+                    <img
+                        src="images/service-gym.jpg"
+                        alt="Allenamento individuale in palestra"
+                        loading="lazy"
+                    >
+
+                    <span class="service-number">01</span>
+                </div>
+
+                <div class="service-content">
+
+                    <span class="service-category">GYM TRAINING</span>
+
+                    <h3 data-i18n="service1_title">
+                        IN PALESTRA
+                    </h3>
+
+                    <p data-i18n="service1_description">
+                        Allenamenti individuali in palestra,
+                        con attenzione alla tecnica, alla
+                        progressione e ai tuoi obiettivi.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        <span data-i18n="service_link">
+                            PARLIAMONE
+                        </span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- SERVIZIO 2 -->
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+                    <img
+                        src="images/service-home.jpg"
+                        alt="Allenamento personalizzato a domicilio"
+                        loading="lazy"
+                    >
+
+                    <span class="service-number">02</span>
+                </div>
+
+                <div class="service-content">
+
+                    <span class="service-category">HOME TRAINING</span>
+
+                    <h3 data-i18n="service2_title">
+                        A DOMICILIO
+                    </h3>
+
+                    <p data-i18n="service2_description">
+                        Un percorso personalizzato nel tuo
+                        ambiente, organizzato in base alle
+                        tue esigenze e allo spazio disponibile.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        <span data-i18n="service_link">
+                            PARLIAMONE
+                        </span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- SERVIZIO 3 -->
+
+            <article class="service-card reveal">
+
+                <div class="service-image">
+                    <img
+                        src="images/service-outdoor.jpg"
+                        alt="Allenamento fitness all'aperto"
+                        loading="lazy"
+                    >
+
+                    <span class="service-number">03</span>
+                </div>
+
+                <div class="service-content">
+
+                    <span class="service-category">OUTDOOR TRAINING</span>
+
+                    <h3 data-i18n="service3_title">
+                        OUTDOOR
+                    </h3>
+
+                    <p data-i18n="service3_description">
+                        Allenamenti all'aperto per vivere
+                        il movimento in modo dinamico,
+                        sfruttando lo spazio e l'ambiente.
+                    </p>
+
+                    <a href="#contact" class="service-link">
+                        <span data-i18n="service_link">
+                            PARLIAMONE
+                        </span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- SERVIZIO 4: DEVELOPEX RUNNING -->
+            <article class="service-card reveal">
+
+                <div class="service-image">
+                    <img
+                        src="images/service-outdoor.jpg"
+                        alt="Corsa all'aperto e monitoraggio delle prestazioni"
+                        loading="lazy"
+                    >
+                    <span class="service-number">04</span>
+                </div>
+
+                <div class="service-content">
+                    <span class="service-category">DEVELOPEX RUNNING</span>
+                    <h3>CORSA. GPS. PROGRESSI.</h3>
+                    <p>Registra le tue corse, segui il percorso GPS e monitora distanza, tempo, passo e calorie stimate.</p>
+                    <a href="running.html" class="service-link">
+                        <span>APRI RUNNING</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+       
+
+
+
+
+
+       
+
+    <!--==========================================================================
+            02 / IL MIO METODO
+    =============================================================================== -->
+        <section class="section method-section" id="method">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-tag" data-i18n="method_tag">
+                        02 / IL MIO METODO
+                    </span>
+
+                    <h2 data-i18n="method_title">
+                        IL PROGRESSO<br>
+                        <span class="accent">NON È CASUALE.</span>
+                    </h2>
+
+                    <p data-i18n="method_intro">
+                        Un percorso efficace parte dall'ascolto
+                        e si sviluppa attraverso obiettivi chiari.
+                    </p>
+
+                </div>
+
+                <div class="method-list">
+
+                    <article class="method-item reveal">
+
+                        <span class="method-number">01</span>
+
+                        <div>
+                            <h3 data-i18n="method1_title">
+                                ASCOLTO
+                            </h3>
+
+                            <p data-i18n="method1_description">
+                                Comprendiamo i tuoi obiettivi, le tue
+                                abitudini e il tuo punto di partenza.
+                            </p>
+                        </div>
+
+                        <span class="method-arrow">↗</span>
+
+                    </article>
+
+
+                    <article class="method-item reveal">
+
+                        <span class="method-number">02</span>
+
+                        <div>
+                            <h3 data-i18n="method2_title">
+                                PROGRAMMAZIONE
+                            </h3>
+
+                            <p data-i18n="method2_description">
+                                Organizziamo un percorso coerente
+                                con le tue esigenze e possibilità.
+                            </p>
+                        </div>
+
+                        <span class="method-arrow">↗</span>
+
+                    </article>
+
+
+                    <article class="method-item reveal">
+
+                        <span class="method-number">03</span>
+
+                        <div>
+                            <h3 data-i18n="method3_title">
+                                PROGRESSIONE
+                            </h3>
+
+                            <p data-i18n="method3_description">
+                                Valutiamo i progressi e adattiamo
+                                il percorso quando necessario.
+                            </p>
+                        </div>
+
+                        <span class="method-arrow">↗</span>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+        <!-- GALLERIA -->
+        <section class="section gallery-section" id="gallery">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-tag" data-i18n="gallery_tag">
+                        03 / GALLERIA
+                    </span>
+
+                    <h2 data-i18n="gallery_title">
+                        IL MOVIMENTO<br>
+                        <span class="accent">PRENDE FORMA.</span>
+                    </h2>
+
+                </div>
+
+                <div class="gallery-grid reveal">
+
+
+
+
+                    <figure class="gallery-item gallery-sviluppox">
+                        <a class="gallery-sviluppox-link" href="sviluppo-x-casa.html" aria-label="Apri il circuito Sviluppo X a casa" data-i18n-aria-label="gallery_sviluppox_aria">
+                            <span class="gallery-sviluppox-title" aria-hidden="true">SVILUPPO<span>X</span></span>
+                        <p data-i18n="gallery_example">Scheda esempio allenamento a casa</p>
+                        </a>
+                    </figure>
+
+                    <figure class="gallery-item gallery-sviluppox gallery-sviluppox2">
+                        <a class="gallery-sviluppox-link" href="sviluppo-x2.html" aria-label="Apri la scheda SviluppoX2 palestra 3 giorni">
+                            <span class="gallery-sviluppox-title" aria-hidden="true">SVILUPPO<span>X2</span></span>
+                            <p data-i18n="x2_gallery_caption">Scheda allenamento palestra in 3 giorni</p>
+                        </a>
+                    </figure>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="custom-plan-section" id="scheda-x" aria-labelledby="custom-plan-title">
+            <div class="custom-plan-banner">
+                <img src="images/scheda x.png" alt="Scheda X, allenamento personalizzato DevelopeX">
+                <div class="custom-plan-banner-copy">
+                    <span class="custom-plan-kicker" data-i18n="plan_kicker">METODOLOGIA DEVELOPEX</span>
+                    <h2 id="custom-plan-title" data-i18n="plan_title">SCHEDA X</h2>
+                    <p data-i18n="plan_lead">Il tuo allenamento su misura per te.</p>
+                </div>
+            </div>
+
+            <div class="custom-plan-grid">
+                <div class="custom-plan-copy">
+                    <span class="tag">PERSONAL TRAINING SU MISURA</span>
+                    <h3 data-i18n="plan_heading">Scrivo il tuo allenamento su misura per te.</h3>
+                    <p data-i18n="plan_copy">Creo una scheda personalizzata con la metodologia DevelopeX. Il percorso viene costruito in base ai tuoi obiettivi, al tuo livello e alle tue esigenze.</p>
+
+                    <div class="custom-plan-options">
+                        <div><span>01</span><strong data-i18n="plan_where_title">DOVE TI ALLENI</strong><p data-i18n="plan_where">A casa, all'aperto o in palestra.</p></div>
+                        <div><span>02</span><strong data-i18n="plan_start_title">DOVE PARTI</strong><p data-i18n="plan_start">Livello principiante, intermedio o avanzato.</p></div>
+                        <div><span>03</span><strong data-i18n="plan_evolve_title">COME EVOLVI</strong><p data-i18n="plan_evolve">Una metodologia costruita da me e adattata ai tuoi obiettivi.</p></div>
+                    </div>
+
+                    <div class="custom-plan-trial">
+                        <strong data-i18n="plan_trial">PROVA GRATUITA DI 6 MESI</strong>
+                        <p data-i18n="plan_trial_copy">Parti dal contatto, poi costruiamo insieme il primo passo verso il tuo obiettivo.</p>
+                    </div>
+
+                    <a class="custom-plan-contact" href="#contact"><span data-i18n="plan_contact">CONTATTAMI PER LA TUA SCHEDA</span> <span aria-hidden="true">&#8599;</span></a>
+                </div>
+
+                <aside class="custom-plan-bmi" aria-labelledby="bmi-title">
+                    <span class="tag" data-i18n="bmi_tag">CALCOLO INDICATIVO</span>
+                    <h3 id="bmi-title" data-i18n="bmi_title">BMI DI PARTENZA</h3>
+                    <p data-i18n="bmi_intro">Hai un primo punto di riferimento per iniziare. Non sostituisce una valutazione professionale.</p>
+
+                    <form class="bmi-form" data-bmi-form>
+                        <label><span data-i18n="bmi_weight">Peso (kg)</span><input type="number" min="20" max="350" step="0.1" inputmode="decimal" data-bmi-weight placeholder="70"></label>
+                        <label><span data-i18n="bmi_height">Altezza (cm)</span><input type="number" min="100" max="250" step="1" inputmode="decimal" data-bmi-height placeholder="175"></label>
+                        <button type="submit" data-i18n="bmi_calculate">CALCOLA BMI</button>
+                    </form>
+
+                    <div class="bmi-result" data-bmi-result aria-live="polite" hidden>
+                        <strong data-bmi-value>--</strong>
+                        <span data-bmi-category>Inserisci i dati</span>
+                    </div>
+
+                    <p class="bmi-disclaimer" data-i18n="bmi_disclaimer">Questo valore è approssimativo per chi inizia in palestra. Il peso cambia se hai molta muscolatura: una persona allenata può risultare in sovrappeso secondo il solo BMI. Allo stesso modo, se fai poca attività fisica hai un punto di partenza utile per iniziare.</p>
+                    <p class="custom-plan-motto" data-i18n="bmi_motto">Dai al tuo corpo un modo per iniziare a fare sport dovunque ti trovi.</p>
+                </aside>
+            </div>
+        </section>
+
+<!-- =========================================
+     CHI SONO — DANILO
+========================================= -->
+
+<section class="about-premium section" id="about">
+<div class="container">
+    <div class="about-intro reveal">
+        <span class="section-tag">CHI SONO</span>
+        <h2>DANILO CHIERA<br><span class="accent">PERSONAL TRAINER</span></h2>
+        <p data-i18n="about_short">Accompagno le persone in percorsi costruiti sulle loro capacità, sui loro obiettivi e sulla progressione nel tempo.</p>
+        <p data-i18n="about_sviluppox">Accanto al Personal Training, ho sviluppato SviluppoX: un percorso digitale a corpo libero organizzato in tre livelli progressivi.</p>
+    </div>
+</div>
+
+<!-- DIPLOMA PERSONAL TRAINER -->
+
+<div class="credential-card" id="credentials">
+
+    <!-- Icona decorativa -->
+    <div class="credential-icon" aria-hidden="true">
+        <span>✳</span>
+    </div>
+
+    <!-- Testi della formazione -->
+    <div class="credential-info">
+
+        <span class="credential-label"
+              data-i18n="credential_label">
+            QUALIFICA PROFESSIONALE
+        </span>
+
+        <h3 data-i18n="credential_title">
+            Qualifica Personal Trainer
+        </h3>
+
+        <p data-i18n="credential_description">
+            Personal Trainer qualificato
+        </p>
+
+        <span class="credential-status"
+              data-i18n="credential_status">
+            QUALIFICA CONSEGUITA · 2026
+        </span>
+
+    </div>
+
+    <!-- Attestato a destra -->
+    <div class="credential-certificate">
+
+        <img
+            src="images/diplomapersonatrainer.jpeg"
+            alt="Diploma di qualifica Personal Trainer conseguito nel 2026"
+            loading="lazy">
+
+    </div>
+
+    <!-- Numero decorativo -->
+    <div class="credential-number" aria-hidden="true">
+        01
+    </div>
+
+</div>
+
+
+<!-- DIPLOMA ZUMBA FITNESS -->
+
+<div class="credential-card">
+
+    <!-- Icona decorativa -->
+    <div class="credential-icon" aria-hidden="true">
+        <span>✳</span>
+    </div>
+
+    <!-- Testi della formazione -->
+    <div class="credential-info">
+
+        <span class="credential-label"
+              data-i18n="credential2_label">
+            QUALIFICA PROFESSIONALE
+        </span>
+
+        <h3 data-i18n="credential2_title">
+            Qualifica Istruttore di Zumba Fitness
+        </h3>
+
+        <p data-i18n="credential2_description">
+            Istruttore di Zumba Fitness qualificato nel 2013,
+            con oltre 10 anni di esperienza.
+        </p>
+
+        <span class="credential-status"
+              data-i18n="credential2_status">
+            QUALIFICA CONSEGUITA · 2013
+        </span>
+
+    </div>
+
+    <!-- Attestato a destra -->
+    <div class="credential-certificate">
+
+        <img
+            src="images/diploma zumba.jpg"
+            alt="Attestato di qualifica Istruttore di Zumba Fitness conseguito nel 2013"
+            loading="lazy">
+
+    </div>
+
+    <!-- Numero decorativo -->
+    <div class="credential-number" aria-hidden="true">
+        02
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     FAQ
+========================================= -->
+
+<section class="section homepage-faq" id="faq">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="section-tag" data-i18n="faq_tag">DOMANDE FREQUENTI</span>
+            <h2 data-i18n="faq_title">INIZIA CON CHIAREZZA.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+            <details>
+                <summary data-i18n="faq_q1">Come iniziare un percorso di Personal Training?</summary>
+                <p data-i18n="faq_a1">Usa il modulo contatti per descrivere i tuoi obiettivi e il servizio di interesse. Il primo passo è capire insieme punto di partenza, esigenze e modalità di allenamento.</p>
+            </details>
+            <details>
+                <summary data-i18n="faq_q2">Come funziona SviluppoX?</summary>
+                <p data-i18n="faq_a2">SviluppoX propone tre livelli progressivi di allenamento a corpo libero. Puoi consultare gli esercizi, utilizzare il timer, registrare la sessione e monitorare misure e record attraverso il tuo account.</p>
+            </details>
+            <details>
+                <summary data-i18n="faq_q3">Quale livello scegliere?</summary>
+                <p data-i18n="faq_a3">Fondamenta è pensato per chi vuole iniziare dai movimenti base; Sviluppo per chi ha già familiarità con l'allenamento; Avanzato per chi cerca richieste maggiori di forza, tecnica e controllo.</p>
+            </details>
+            <details>
+                <summary data-i18n="faq_q4">Quante volte allenarsi a settimana?</summary>
+                <p data-i18n="faq_a4">La frequenza deve adattarsi alla tua esperienza, alle tue capacità e al tempo disponibile. Nell'area SviluppoX puoi impostare il tuo obiettivo settimanale personale.</p>
+            </details>
+            <details>
+                <summary data-i18n="faq_q5">È necessaria attrezzatura?</summary>
+                <p data-i18n="faq_a5">Molti programmi utilizzano il peso corporeo e alcuni esercizi sono adattabili a casa, all'aperto o in palestra. Ogni scheda indica le attrezzature o i supporti pertinenti.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================================
+     CONTATTI — DANILO
+========================================= -->
+
+
+<section id="contact" class="contact-premium">
+    <div class="contact-container">
+
+        <div class="contact-intro reveal">
+            <p class="section-tag" data-i18n="contact_tag">
+                05 / CONTATTI
+            </p>
+
+            <h2 data-i18n="contact_title">
+                IL TUO PROSSIMO PASSO INIZIA QUI.
+            </h2>
+
+            <p data-i18n="contact_description">
+                Raccontami i tuoi obiettivi. Possiamo capire insieme
+                quale percorso sia più adatto a te.
+            </p>
+
+            <a
+                id="contact-instagram-link"
+                class="contact-instagram"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="instagram_label"
+                hidden
+            >
+                SEGUIMI SU INSTAGRAM
+            </a>
+        </div>
+
+        <form id="contact-form" class="contact-form reveal" action="send-contact.php" method="post" accept-charset="UTF-8">
+            <div class="contact-form-trap" aria-hidden="true">
+                <label for="contact-website">Leave this field empty</label>
+                <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="contact-name" data-i18n="form_name_label">
+                    Nome e cognome
+                </label>
+
+                <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    autocomplete="name"
+                    maxlength="120"
+                    data-i18n-placeholder="form_name_placeholder"
+                    placeholder="Il tuo nome"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contact-email" data-i18n="form_email_label">
+                    Email
+                </label>
+
+                <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    data-i18n-placeholder="form_email_placeholder"
+                    placeholder="La tua email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contact-service" data-i18n="form_service_label">
+                    Servizio di interesse
+                </label>
+
+                <select id="contact-service" name="service" required>
+                    <option value="" data-i18n="form_service_default">
+                        Seleziona un servizio
+                    </option>
+
+                    <option value="gym" data-i18n="form_service_gym">
+                        Personal training in palestra
+                    </option>
+
+                    <option value="home" data-i18n="form_service_home">
+                        Personal training a domicilio
+                    </option>
+
+                    <option value="outdoor" data-i18n="form_service_outdoor">
+                        Allenamento all'aperto
+                    </option>
+
+                    <option value="other" data-i18n="form_service_other">
+                        Altro
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="contact-message" data-i18n="form_message_label">
+                    Parlami dei tuoi obiettivi
+                </label>
+
+                <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    maxlength="5000"
+                    data-i18n-placeholder="form_message_placeholder"
+                    placeholder="Scrivi qui il tuo messaggio..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="contact-submit" data-i18n="form_submit">
+                INVIA LA RICHIESTA
+            </button>
+
+            <p
+                id="contact-form-status"
+                class="contact-form-status"
+                role="status"
+                aria-live="polite"
+            ></p>
+        </form>
+
+    </div>
+</section>
+</main>
+   
+
+
+
+<!-- =========================================
+     FOOTER — DANILO
+========================================= -->
+
+
+<footer class="footer-premium">
+    <div class="footer-inner">
+        
+        <a id="contact-instagram"
+           class="instagram-link"
+           href="https://www.instagram.com/danilo_chiera_pt/"
+           target="_blank"
+           rel="noopener noreferrer">
+          <svg class="instagram-icon" viewBox="0 0 24 24"
+               aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+          </svg>
+          <span>Seguimi su Instagram</span>
+        </a>
+        
+        <a href="#home" class="footer-brand" aria-label="Torna alla home">
+            DevelopeX<span>.</span>
+        </a>
+
+        <p class="footer-phrase" data-i18n="footer_phrase">
+            DISCIPLINA. COSTANZA. PROGRESSO.
+        </p>
+
+        <nav class="footer-nav" aria-label="Navigazione footer">
+            <a href="#services" data-i18n="nav_services">Servizi</a>
+            <a href="#about" data-i18n="nav_about">Chi sono</a>
+            <a href="#contact" data-i18n="nav_contact">Contattami</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+
+
+
+        <p class="registered-users-count" data-registered-users hidden>
+            <span data-registered-users-label>Utenti registrati:</span>
+            <strong data-registered-users-count></strong>
+        </p>
+
+        <p class="online-users-count" data-online-users hidden>
+            <span data-online-users-label>Online:</span>
+            <strong data-online-users-count>0</strong>
+        </p>
+
+        <p class="footer-copyright">© <span id="footer-year">2026</span> DevelopeX</p>
+
+
+
+       
+
+    </div>
+</footer>
+
+<!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/account.js"></script>
+    <script src="js/registered-users.js"></script>
+    <script src="js/script.js" defer></script>
+    <script>
+      (function initializeCustomPlanBmi() {
+        const form = document.querySelector("[data-bmi-form]");
+        if (!form) return;
+
+        const weightInput = form.querySelector("[data-bmi-weight]");
+        const heightInput = form.querySelector("[data-bmi-height]");
+        const result = document.querySelector("[data-bmi-result]");
+        const value = document.querySelector("[data-bmi-value]");
+        const category = document.querySelector("[data-bmi-category]");
+
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const weight = Number(weightInput.value);
+          const heightCm = Number(heightInput.value);
+
+          const dictionary = typeof getLanguageDictionary === "function"
+            ? getLanguageDictionary(document.documentElement.lang)
+            : {};
+
+          if (!Number.isFinite(weight) || !Number.isFinite(heightCm) || weight <= 0 || heightCm <= 0) {
+            result.hidden = false;
+            value.textContent = "--";
+            category.textContent = document.documentElement.lang === "en"
+              ? "Enter a valid weight and height."
+              : document.documentElement.lang === "de"
+                ? "Gültiges Gewicht und gültige Größe eingeben."
+                : document.documentElement.lang === "fr"
+                  ? "Saisissez un poids et une taille valides."
+                  : "Inserisci peso e altezza validi.";
+            return;
+          }
+
+          const height = heightCm / 100;
+          const bmi = weight / (height * height);
+          let label;
+
+          if (bmi < 18.5) label = dictionary.bmi_under;
+          else if (bmi < 25) label = dictionary.bmi_normal;
+          else if (bmi < 30) label = dictionary.bmi_over;
+          else label = dictionary.bmi_obesity;
+
+          result.hidden = false;
+          value.textContent = bmi.toFixed(1);
+          category.textContent = label;
+        });
+      })();
+    </script>
+
+</body>
+</html>

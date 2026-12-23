@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111820">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="DevelopeX Running: traccia il percorso GPS in tempo reale, monitora km, passo, velocità, calorie bruciate, traguardi motivazionali e scala la classifica.">
+  <link rel="canonical" href="https://www.developex.it/running.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="DevelopeX">
+  <meta property="og:title" content="DevelopeX Running | Corsa GPS, Calorie, Traguardi e Classifica">
+  <meta property="og:description" content="Registra i tuoi allenamenti di corsa, visualizza percorso GPS e kcal bruciate, sblocca traguardi motivazionali e entra in classifica.">
+  <meta property="og:url" content="https://www.developex.it/running.html">
+  <meta property="og:image" content="https://www.developex.it/images/service-outdoor.jpg">
+  <meta property="og:image:alt" content="DevelopeX Running, allenamento corsa all'aperto">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevelopeX Running | Corsa GPS, Calorie, Traguardi e Classifica">
+  <meta name="twitter:description" content="Registra i tuoi allenamenti di corsa, visualizza percorso GPS e kcal bruciate, sblocca traguardi motivazionali e entra in classifica.">
+  <meta name="twitter:image" content="https://www.developex.it/images/service-outdoor.jpg">
+
+  <title>Running | DevelopeX</title>
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=20261219-2">
+  <link rel="stylesheet" href="css/running-leaderboard.css?v=20261219-2">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/running.css?v=20261219-2">
+</head>
+<body class="running-page" data-page-title="title_running">
+  <header class="header" id="header">
+    <nav class="navbar container" aria-label="Navigazione principale">
+      <a href="index.html#home" class="logo">
+        <img
+          src="images/logodevelex.png"
+          alt="DevelopeX Spartan Logo"
+          class="logo-icon"
+          style="height: 60px; width: auto; vertical-align: middle; margin-right: 8px;"
+        >
+        <span class="logo-name">Develope<span>X</span></span>
+      </a>
+
+      <div class="language-picker">
+        <label for="language-select" class="sr-only">Seleziona la lingua</label>
+        <select id="language-select" aria-label="Seleziona la lingua">
+          <option value="it">IT</option>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+        </select>
+      </div>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Apri il menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <a href="index.html#home" data-i18n="nav_home">Home</a>
+        <a href="index.html#services" data-i18n="nav_services">Servizi</a>
+        <a href="index.html#method" data-i18n="nav_method">Il metodo</a>
+        <a href="index.html#gallery" data-i18n="nav_sviluppox">SviluppoX</a>
+        <a href="index.html#scheda-x">Scheda X</a>
+        <a href="running.html" class="is-active" aria-current="page" data-i18n="nav_running">Running</a>
+        <a href="index.html#about" data-i18n="nav_about">Chi sono</a>
+        <a href="index.html#credentials" data-i18n="nav_credentials">Formazione</a>
+        <a href="index.html#contact" class="nav-cta" data-i18n="nav_contact">Contattami</a>
+        <button type="button" class="account-button" data-account-open>Accedi</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="running-main">
+    <section class="running-hero" aria-labelledby="running-title">
+      <div class="running-hero-bg" aria-hidden="true">
+        <img src="images/service-outdoor.jpg" alt="" loading="eager">
+      </div>
+      <div class="running-hero-overlay" aria-hidden="true"></div>
+      <div class="container running-hero-inner">
+        <div class="running-hero-copy">
+          <div class="hero-eyebrow">
+            <span class="hero-status-dot"></span>
+            <span>DEVELOPEX / RUNNING</span>
+          </div>
+          <h1 id="running-title">LA TUA CORSA.<br><span class="accent">I TUOI PROGRESSI.</span></h1>
+          <p class="running-intro-copy">Traccia il percorso GPS in tempo reale, scopri quante kcal hai bruciato, sblocca traguardi motivazionali e salva ogni sessione sul tuo account per scalare la classifica DevelopeX.</p>
+          <div class="hero-divider"><span></span></div>
+          <div class="running-hero-badges">
+            <span><strong>01</strong> GPS &amp; percorso live</span>
+            <span><strong>02</strong> Kcal sul tuo peso</span>
+            <span><strong>03</strong> Traguardi motivanti</span>
+            <span><strong>04</strong> Classifica community</span>
+          </div>
+        </div>
+
+        <aside class="running-auth-banner" id="running-auth-banner" aria-live="polite">
+          <div class="running-auth-kicker">AREA PERSONALE</div>
+          <div class="running-auth-text">
+            <strong id="running-auth-title">Salva i tuoi allenamenti sul cloud</strong>
+            <p id="running-auth-desc">Registrati o accedi per salvare percorsi GPS, kcal bruciate, traguardi e partecipare alla classifica nella homepage.</p>
+          </div>
+          <button type="button" class="running-auth-cta" id="running-auth-cta">Accedi / Registrati</button>
+        </aside>
+      </div>
+    </section>
+
+    <div class="running-app-nav" role="tablist" aria-label="Sezioni DevelopeX Running">
+      <div class="container running-app-nav-inner">
+        <a href="#running-tracker-section" class="running-app-tab is-active" data-run-tab="tracker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Live GPS</span>
+        </a>
+        <a href="#running-milestones-section" class="running-app-tab" data-run-tab="milestones">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>
+          <span>Traguardi</span>
+        </a>
+        <a href="#running-history-section" class="running-app-tab" data-run-tab="history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Storico</span>
+        </a>
+        <a href="#running-leaderboard-section" class="running-app-tab" data-run-tab="leaderboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h4v4H3zM10 11h4v10h-4zM17 5h4v16h-4z"/></svg>
+          <span>Classifica</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Banner motivazionale live -->
+    <div class="running-toast" id="running-milestone-toast" role="status" aria-live="polite" hidden>
+      <div class="running-toast-badge" id="running-toast-badge">1 KM</div>
+      <div class="running-toast-body">
+        <strong id="running-toast-title">Traguardo raggiunto!</strong>
+        <p id="running-toast-quote">Ogni passo ti rende più forte di ieri.</p>
+      </div>
+      <button type="button" class="running-toast-close" id="running-toast-close" aria-label="Chiudi avviso">&times;</button>
+    </div>
+
+    <div class="container running-workspace" id="running-tracker-section">
+      <div class="running-layout">
+        <!-- PANNELLO PRINCIPALE TRACKER -->
+        <section class="running-panel" id="running-app" aria-label="Monitoraggio corsa live">
+          <div class="running-panel-topline">
+            <div>
+              <p class="running-section-label">LIVE TRACKING</p>
+              <h2>Sessione di corsa</h2>
+            </div>
+            <div class="running-top-pills">
+              <button type="button" class="running-voice-toggle" id="running-voice-toggle" aria-pressed="true" title="Attiva o disattiva voce motivazionale ai traguardi">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span id="running-voice-label">Voce ON</span>
+              </button>
+              <span class="running-status" id="running-status" role="status">PRONTO</span>
+            </div>
+          </div>
+
+          <div class="running-metrics" aria-live="polite">
+            <article class="running-metric running-metric-primary">
+              <div class="running-metric-head">
+                <span class="running-metric-label">DISTANZA PERCORSA</span>
+                <span class="running-next-km-label" id="running-next-km-label">Prossimo traguardo: 1,00 km</span>
+              </div>
+              <div class="running-primary-value">
+                <strong id="running-distance">0,00</strong>
+                <span class="running-metric-unit">km</span>
+              </div>
+              <div class="running-km-progress" aria-hidden="true">
+                <div class="running-km-progress-bar" id="running-km-progress-bar"></div>
+              </div>
+            </article>
+
+            <article class="running-metric">
+              <span class="running-metric-label">TEMPO ATTIVO</span>
+              <strong id="running-duration">00:00:00</strong>
+              <span class="running-metric-unit">hh:mm:ss</span>
+            </article>
+
+            <article class="running-metric running-metric-kcal">
+              <span class="running-metric-label">CALORIE BRUCIATE</span>
+              <strong id="running-calories">0</strong>
+              <span class="running-metric-unit" id="running-kcal-note">kcal stimate</span>
+            </article>
+
+            <article class="running-metric">
+              <span class="running-metric-label">PASSO MEDIO</span>
+              <strong id="running-pace">--:--</strong>
+              <span class="running-metric-unit">min/km</span>
+            </article>
+
+            <article class="running-metric">
+              <span class="running-metric-label">VELOCITÀ</span>
+              <strong id="running-speed">0,0</strong>
+              <span class="running-metric-unit">km/h · max <b id="running-max-speed">0,0</b></span>
+            </article>
+          </div>
+
+          <!-- FRASE MOTIVAZIONALE DINAMICA -->
+          <div class="running-live-motivation" id="running-live-motivation">
+            <span class="running-live-motivation-tag">COACH DEVELOPEX</span>
+            <p id="running-live-quote">"Il passo più difficile è quello fuori dalla porta. Parti adesso."</p>
+          </div>
+
+          <!-- MAPPA GPS -->
+          <div class="running-map-heading">
+            <div>
+              <p class="running-section-label">PERCORSO IN TEMPO REALE</p>
+              <h3>Mappa GPS</h3>
+            </div>
+            <div class="running-map-tools">
+              <span class="running-gps-indicator" id="running-gps-indicator">GPS pronto</span>
+              <button type="button" class="running-map-btn" id="running-recenter" title="Centra sulla posizione">Centra</button>
+              <button type="button" class="running-map-btn" id="running-clear-preview" hidden title="Pulisci anteprima percorso">Reset vista</button>
+            </div>
+          </div>
+
+          <div class="running-map-wrap">
+            <div id="running-map" class="running-map" role="region" aria-label="Mappa del percorso GPS"></div>
+            <div class="running-map-legend" aria-hidden="true">
+              <span><i class="dot-start"></i> Partenza</span>
+              <span><i class="dot-route"></i> Percorso</span>
+              <span><i class="dot-end"></i> Arrivo</span>
+              <span><i class="dot-km"></i> Km</span>
+            </div>
+          </div>
+
+          <!-- CONTROLLI -->
+          <div class="running-controls">
+            <button class="running-button running-button-start" id="running-start" type="button">Inizia corsa</button>
+            <button class="running-button running-button-pause" id="running-pause" type="button" disabled>Pausa</button>
+            <button class="running-button running-button-resume" id="running-resume" type="button" disabled>Riprendi</button>
+            <button class="running-button running-button-stop" id="running-stop" type="button" disabled>Termina e salva</button>
+          </div>
+
+          <p class="running-message" id="running-message" role="status" aria-live="polite">Premi "Inizia corsa" e consenti l'accesso al GPS quando il browser lo chiede.</p>
+
+          <!-- SPLIT LIVE -->
+          <div class="running-splits-panel" id="running-splits-panel" hidden>
+            <div class="running-splits-head">
+              <span class="running-section-label">PASSAGGI AL CHILOMETRO</span>
+              <strong id="running-splits-title">Split della sessione</strong>
+            </div>
+            <div class="running-splits-list" id="running-splits-list"></div>
+          </div>
+
+          <p class="running-disclaimer">Distanza, passo, velocità e calorie sono stime basate su GPS e peso corporeo. Le coordinate GPS restano private sul tuo account (protette da RLS) e puoi eliminare qualsiasi corsa in ogni momento. Per una classifica equa e privata, solo il nome pubblico e il totale dei km vengono mostrati. Con lo schermo spento il browser può sospendere il GPS.</p>
+        </section>
+
+        <!-- COLONNA LATERALE -->
+        <aside class="running-side" aria-label="Statistiche personali e profilo runner">
+          <!-- OBIETTIVO SETTIMANALE -->
+          <section class="running-card running-goal-card">
+            <div class="running-goal-head">
+              <div>
+                <p class="running-section-label">OBIETTIVO SETTIMANALE</p>
+                <strong class="running-goal-numbers"><span id="running-week-distance">0,00</span> / <span id="running-week-target">15</span> km</strong>
+              </div>
+              <div class="running-ring" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <circle class="ring-bg" cx="32" cy="32" r="26"/>
+                  <circle class="ring-fg" id="running-goal-ring" cx="32" cy="32" r="26"/>
+                </svg>
+                <span id="running-goal-percent">0%</span>
+              </div>
+            </div>
+            <p class="running-goal-caption" id="running-goal-caption">Inizia la tua prima corsa della settimana!</p>
+          </section>
+
+          <!-- RIEPILOGO TOTALE -->
+          <section class="running-card running-summary" aria-label="Riepilogo generale">
+            <p class="running-section-label">RIEPILOGO TOTALE</p>
+            <div class="running-summary-grid">
+              <article>
+                <span>Distanza</span>
+                <strong id="running-total-distance">0,00</strong>
+                <small>km</small>
+              </article>
+              <article>
+                <span>Calorie</span>
+                <strong id="running-total-calories">0</strong>
+                <small>kcal</small>
+              </article>
+              <article>
+                <span>Corse</span>
+                <strong id="running-total-sessions">0</strong>
+                <small>salvate</small>
+              </article>
+              <article>
+                <span>Tempo</span>
+                <strong id="running-total-time">0:00</strong>
+                <small>attivo</small>
+              </article>
+            </div>
+
+            <div class="running-records">
+              <p class="running-section-label">RECORD PERSONALI</p>
+              <div class="running-records-grid">
+                <div><span>Corsa più lunga</span><strong id="running-best-distance">--</strong></div>
+                <div><span>Miglior passo</span><strong id="running-best-pace">--:--</strong></div>
+                <div><span>Vel. massima</span><strong id="running-best-speed">--</strong></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROFILO & PREFERENZE RUNNER -->
+          <section class="running-card running-profile-card">
+            <div class="running-profile-head">
+              <div>
+                <p class="running-section-label">PROFILO RUNNER</p>
+                <h3>Impostazioni e privacy</h3>
+              </div>
+            </div>
+            <form class="running-profile-form" id="running-profile-form">
+              <div class="running-field-row">
+                <label class="running-field">
+                  <span>Peso (kg)</span>
+                  <input id="running-weight" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="70" required>
+                </label>
+                <label class="running-field">
+                  <span>Obiettivo sett. (km)</span>
+                  <input id="running-weekly-goal" type="number" inputmode="decimal" min="1" max="500" step="1" value="15" required>
+                </label>
+              </div>
+              <label class="running-field">
+                <span>Nome in classifica</span>
+                <input id="running-display-name" type="text" maxlength="40" placeholder="Es. Marco R.">
+              </label>
+              <label class="running-switch-field">
+                <input id="running-show-leaderboard" type="checkbox" checked>
+                <span>Mostrami nella classifica pubblica</span>
+              </label>
+              <button type="submit" class="running-save-profile-btn" id="running-save-profile-btn">Salva preferenze</button>
+              <p class="running-profile-hint" id="running-profile-hint">Il peso serve per stimare le kcal. Accedi per sincronizzare su tutti i dispositivi.</p>
+            </form>
+          </section>
+        </aside>
+      </div>
+
+      <!-- STORICO CORSE -->
+      <section class="running-history-section" id="running-history-section" aria-labelledby="running-history-title">
+        <div class="running-section-header">
+          <div>
+            <p class="running-section-label">I TUOI ALLENAMENTI</p>
+            <h2 id="running-history-title">Storico corse</h2>
+          </div>
+          <span class="running-history-count" id="running-history-count">0 sessioni</span>
+        </div>
+        <div id="running-history-list" class="running-history-list">
+          <p class="running-history-empty">Le corse salvate appariranno qui con percorso GPS, calorie bruciate e split al chilometro.</p>
+        </div>
+      </section>
+
+      <!-- TRAGUARDI E FRASI MOTIVANTI -->
+      <section class="running-milestones-section" id="running-milestones-section" aria-labelledby="running-milestones-title">
+        <div class="running-section-header">
+          <div>
+            <p class="running-section-label">GAMIFICATION &amp; MOTIVAZIONE</p>
+            <h2 id="running-milestones-title">Traguardi sbloccabili</h2>
+          </div>
+          <span class="running-milestone-counter" id="running-milestone-counter">0 / 12 sbloccati</span>
+        </div>
+        <div class="running-milestones-grid" id="running-milestones-grid"></div>
+      </section>
+
+      <!-- CLASSIFICA RUNNER -->
+      <section class="running-leaderboard-section" id="running-leaderboard-section" aria-labelledby="running-leaderboard-title">
+        <div class="running-lb-header">
+          <div>
+            <span class="section-tag">CLASSIFICA COMMUNITY</span>
+            <h2 id="running-leaderboard-title">CHI HA CORSO DI <span class="accent">PIÙ.</span></h2>
+            <p class="running-lb-subtitle">La classifica si aggiorna automaticamente con i km salvati dagli utenti registrati. Le coordinate GPS restano sempre private.</p>
+          </div>
+          <div class="running-lb-filters" role="group" aria-label="Periodo classifica">
+            <button type="button" class="running-lb-filter is-active" data-lb-period="all">Totale</button>
+            <button type="button" class="running-lb-filter" data-lb-period="month">30 giorni</button>
+            <button type="button" class="running-lb-filter" data-lb-period="week">7 giorni</button>
+          </div>
+        </div>
+
+        <div class="running-lb-card" data-running-leaderboard data-lb-limit="20">
+          <div class="running-lb-podium" data-lb-podium></div>
+          <div class="running-lb-list" data-lb-list>
+            <p class="running-lb-empty">Caricamento classifica...</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODALE RIEPILOGO FINE CORSA -->
+  <div class="running-modal" id="run-summary-modal" hidden>
+    <div class="running-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="run-summary-title">
+      <button type="button" class="running-modal-close" id="run-summary-close" aria-label="Chiudi riepilogo">&times;</button>
+      <p class="running-section-label">CORSA COMPLETATA</p>
+      <h2 id="run-summary-title">Grande lavoro!</h2>
+      <p class="running-summary-quote" id="run-summary-quote">"Non conta quanto vai forte, conta che oggi non sei rimasto fermo."</p>
+
+      <div class="running-summary-stats">
+        <div><span>Distanza</span><strong id="modal-run-km">0,00 km</strong></div>
+        <div><span>Tempo</span><strong id="modal-run-time">00:00:00</strong></div>
+        <div><span>Calorie</span><strong id="modal-run-kcal">0 kcal</strong></div>
+        <div><span>Passo medio</span><strong id="modal-run-pace">--:-- /km</strong></div>
+      </div>
+
+      <div class="running-summary-unlocked" id="modal-run-unlocked" hidden>
+        <p class="running-section-label">NUOVI TRAGUARDI SBLOCCATI</p>
+        <div id="modal-run-unlocked-list"></div>
+      </div>
+
+      <div class="running-summary-splits" id="modal-run-splits" hidden>
+        <p class="running-section-label">SPLIT AL CHILOMETRO</p>
+        <div id="modal-run-splits-list"></div>
+      </div>
+
+      <form class="running-summary-form" id="run-summary-form">
+        <label class="running-field">
+          <span>Dai un nome alla tua corsa</span>
+          <input id="modal-run-title" type="text" maxlength="80" placeholder="Es. Corsa serale al parco">
+        </label>
+        <label class="running-field">
+          <span>Note e sensazioni</span>
+          <textarea id="modal-run-notes" rows="2" maxlength="300" placeholder="Come ti sei sentito oggi?"></textarea>
+        </label>
+        <div class="running-modal-actions">
+          <button type="button" class="running-button running-button-pause" id="modal-run-view-route">Vedi percorso</button>
+          <button type="submit" class="running-button running-button-start">Salva dettagli</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer-premium">
+    <div class="footer-inner">
+      <a id="contact-instagram"
+         class="instagram-link"
+         href="https://www.instagram.com/danilo_chiera_pt/"
+         target="_blank"
+         rel="noopener noreferrer">
+        <svg class="instagram-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+        <span>Seguimi su Instagram</span>
+      </a>
+
+      <a href="index.html#home" class="footer-brand" aria-label="Torna alla home">
+        DevelopeX<span>.</span>
+      </a>
+
+      <p class="footer-phrase" data-i18n="footer_phrase">DISCIPLINA. COSTANZA. PROGRESSO.</p>
+
+      <nav class="footer-nav" aria-label="Navigazione footer">
+        <a href="index.html#services" data-i18n="nav_services">Servizi</a>
+        <a href="running.html" data-i18n="nav_running">Running</a>
+        <a href="index.html#about" data-i18n="nav_about">Chi sono</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Contattami</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+
+      <p class="registered-users-count" data-registered-users hidden>
+        <span data-registered-users-label>Utenti registrati:</span>
+        <strong data-registered-users-count></strong>
+      </p>
+
+      <p class="online-users-count" data-online-users hidden>
+        <span data-online-users-label>Online:</span>
+        <strong data-online-users-count>0</strong>
+      </p>
+
+      <p class="footer-copyright">© <span id="footer-year">2026</span> DevelopeX</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/registered-users.js"></script>
+  <script src="js/running-leaderboard.js?v=20261219" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/running.js?v=20261219" defer></script>
+  <script src="js/script.js?v=20261219" defer></script>
+</body>
+</html>
