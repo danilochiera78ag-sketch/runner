@@ -1,4 +1,4 @@
-const CACHE_NAME = "developex-v7";
+const CACHE_NAME = "developex-v8";
 const CORE_ASSETS = [
   "/",
   "/index.html",

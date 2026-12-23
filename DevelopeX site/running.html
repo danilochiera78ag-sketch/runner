@@ -130,9 +130,17 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
           <span>Storico</span>
         </a>
+        <a href="#running-statistics-section" class="running-app-tab" data-run-tab="statistics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span>Statistiche</span>
+        </a>
         <a href="#running-leaderboard-section" class="running-app-tab" data-run-tab="leaderboard">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h4v4H3zM10 11h4v10h-4zM17 5h4v16h-4z"/></svg>
           <span>Classifica</span>
+        </a>
+        <a href="#running-programs-section" class="running-app-tab" data-run-tab="programs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg>
+          <span>Allenamenti</span>
         </a>
       </div>
     </div>
@@ -235,6 +243,10 @@
           </div>
 
           <!-- CONTROLLI -->
+          <label class="running-consent" id="running-location-consent-wrap">
+            <input type="checkbox" id="running-location-consent">
+            <span>Acconsento alla registrazione privata del percorso GPS durante questa corsa.</span>
+          </label>
           <div class="running-controls">
             <button class="running-button running-button-start" id="running-start" type="button">Inizia corsa</button>
             <button class="running-button running-button-pause" id="running-pause" type="button" disabled>Pausa</button>
@@ -331,6 +343,20 @@
                   <input id="running-weekly-goal" type="number" inputmode="decimal" min="1" max="500" step="1" value="15" required>
                 </label>
               </div>
+              <div class="running-field-row">
+                <label class="running-field">
+                  <span>Obiettivo mensile (km)</span>
+                  <input id="running-monthly-goal" type="number" inputmode="decimal" min="1" max="2000" step="1" value="60" required>
+                </label>
+                <label class="running-field">
+                  <span>Obiettivo corsa (km)</span>
+                  <input id="running-single-goal" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="5" required>
+                </label>
+              </div>
+              <label class="running-field">
+                <span>Obiettivo passo (min/km)</span>
+                <input id="running-pace-goal" type="number" inputmode="decimal" min="3" max="15" step="0.1" value="6">
+              </label>
               <label class="running-field">
                 <span>Nome in classifica</span>
                 <input id="running-display-name" type="text" maxlength="40" placeholder="Es. Marco R.">
@@ -372,6 +398,68 @@
         <div class="running-milestones-grid" id="running-milestones-grid"></div>
       </section>
 
+      <!-- STATISTICHE E OBIETTIVI -->
+      <section class="running-statistics-section" id="running-statistics-section" aria-labelledby="running-statistics-title">
+        <div class="running-section-header">
+          <div>
+            <p class="running-section-label">ANDAMENTO PERSONALE</p>
+            <h2 id="running-statistics-title">Statistiche</h2>
+          </div>
+        </div>
+        <div class="running-goals-grid">
+          <article class="running-card">
+            <span class="running-section-label">Mese in corso</span>
+            <strong class="running-goal-numbers"><span id="running-month-distance">0,00</span> / <span id="running-month-target">60</span> km</strong>
+            <div class="running-linear-progress"><div id="running-month-progress"></div></div>
+          </article>
+          <article class="running-card">
+            <span class="running-section-label">Obiettivo prossima corsa</span>
+            <strong class="running-goal-numbers"><span id="running-last-run-distance">0,00</span> / <span id="running-single-target">5</span> km</strong>
+            <div class="running-linear-progress"><div id="running-single-progress"></div></div>
+          </article>
+          <article class="running-card">
+            <span class="running-section-label">Miglior tempo 5 KM</span>
+            <strong class="running-record-value" id="running-best-5k">--</strong>
+          </article>
+          <article class="running-card">
+            <span class="running-section-label">Miglior tempo 10 KM</span>
+            <strong class="running-record-value" id="running-best-10k">--</strong>
+          </article>
+        </div>
+        <div class="running-charts-grid">
+          <article class="running-card running-chart-card">
+            <div class="running-section-header"><h3>Kilometri settimanali</h3></div>
+            <canvas id="running-weekly-chart" role="img" aria-label="Grafico chilometri settimanali"></canvas>
+          </article>
+          <article class="running-card running-chart-card">
+            <div class="running-section-header"><h3>Passo medio</h3></div>
+            <canvas id="running-pace-chart" role="img" aria-label="Grafico andamento del passo"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <!-- SFIDE -->
+      <section class="running-challenges-section" id="running-challenges-section" aria-labelledby="running-challenges-title">
+        <div class="running-section-header">
+          <div>
+            <p class="running-section-label">SFIDE DEVELOPEX</p>
+            <h2 id="running-challenges-title">Mettiti alla prova</h2>
+          </div>
+        </div>
+        <div class="running-challenges-grid" id="running-challenges-grid"></div>
+      </section>
+
+      <!-- PROGRAMMI -->
+      <section class="running-programs-section" id="running-programs-section" aria-labelledby="running-programs-title">
+        <div class="running-section-header">
+          <div>
+            <p class="running-section-label">PIANI GUIDATI</p>
+            <h2 id="running-programs-title">Programmi di corsa</h2>
+          </div>
+        </div>
+        <div class="running-programs-grid" id="running-programs-grid"></div>
+      </section>
+
       <!-- CLASSIFICA RUNNER -->
       <section class="running-leaderboard-section" id="running-leaderboard-section" aria-labelledby="running-leaderboard-title">
         <div class="running-lb-header">
@@ -396,6 +484,44 @@
       </section>
     </div>
   </main>
+
+  <div class="running-countdown" id="running-countdown" hidden aria-live="assertive">
+    <span id="running-countdown-number">3</span>
+  </div>
+
+  <div class="running-live-fullscreen" id="running-live-fullscreen" hidden aria-label="Registrazione corsa a schermo intero">
+    <div class="running-live-fullscreen-top">
+      <span class="running-status" id="running-fullscreen-status">IN CORSO</span>
+      <button type="button" class="running-fullscreen-close" id="running-fullscreen-close" aria-label="Torna alla pagina">Riduci</button>
+    </div>
+    <div class="running-fullscreen-primary">
+      <span>TEMPO</span>
+      <strong id="running-fullscreen-duration">00:00:00</strong>
+    </div>
+    <div class="running-fullscreen-grid">
+      <article><span>DISTANZA</span><strong id="running-fullscreen-distance">0,00</strong><small>KM</small></article>
+      <article><span>METRI</span><strong id="running-fullscreen-meters">0</strong><small>M</small></article>
+      <article><span>CALORIE</span><strong id="running-fullscreen-calories">0</strong><small>KCAL</small></article>
+      <article><span>PASSO MEDIO</span><strong id="running-fullscreen-avgpace">--:--</strong><small>MIN/KM</small></article>
+      <article><span>PASSO ATTUALE</span><strong id="running-fullscreen-nowpace">--:--</strong><small>MIN/KM</small></article>
+      <article><span>VELOCITÀ</span><strong id="running-fullscreen-speed">0,0</strong><small>KM/H</small></article>
+    </div>
+    <div class="running-fullscreen-gps" id="running-fullscreen-gps">GPS in ricerca</div>
+    <div class="running-fullscreen-controls">
+      <button type="button" id="running-fullscreen-pause">Pausa</button>
+      <button type="button" id="running-fullscreen-resume" hidden>Riprendi</button>
+      <button type="button" class="is-stop" id="running-fullscreen-stop">Termina</button>
+    </div>
+  </div>
+
+  <div class="running-recovery-banner" id="running-recovery-banner" hidden>
+    <div>
+      <strong>Corsa interrotta recuperata</strong>
+      <p>Puoi ripristinare la sessione salvata sul dispositivo o eliminarla.</p>
+    </div>
+    <button type="button" id="running-recovery-resume">Ripristina</button>
+    <button type="button" id="running-recovery-discard">Elimina</button>
+  </div>
 
   <!-- MODALE RIEPILOGO FINE CORSA -->
   <div class="running-modal" id="run-summary-modal" hidden>
@@ -433,6 +559,7 @@
         </label>
         <div class="running-modal-actions">
           <button type="button" class="running-button running-button-pause" id="modal-run-view-route">Vedi percorso</button>
+          <button type="button" class="running-button running-button-pause" id="modal-run-share">Condividi</button>
           <button type="submit" class="running-button running-button-start">Salva dettagli</button>
         </div>
       </form>

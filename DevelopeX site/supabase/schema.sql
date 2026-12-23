@@ -191,6 +191,9 @@ create table if not exists public.developex_runner_profiles (
   display_name text not null default '' check (char_length(display_name) <= 40),
   weight_kg numeric(5,2) not null default 70 check (weight_kg between 30 and 250),
   weekly_goal_km numeric(6,2) not null default 15 check (weekly_goal_km between 1 and 500),
+  monthly_goal_km numeric(6,2) not null default 60 check (monthly_goal_km between 1 and 2000),
+  single_goal_km numeric(6,2) not null default 5 check (single_goal_km between 1 and 100),
+  pace_goal_seconds integer not null default 360 check (pace_goal_seconds between 180 and 900),
   show_on_leaderboard boolean not null default true,
   updated_at timestamptz not null default now()
 );

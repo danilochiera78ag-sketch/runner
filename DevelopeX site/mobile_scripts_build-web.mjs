@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
-const mobileDirectory = resolve(scriptDirectory, "..");
-const siteDirectory = resolve(mobileDirectory, "..");
+const siteDirectory = scriptDirectory;
+const mobileDirectory = scriptDirectory;
 const webDirectory = resolve(mobileDirectory, "www");
 const siteFiles = [
   "index.html",
@@ -40,7 +40,7 @@ await writeFile(
 );
 
 await build({
-  entryPoints: [resolve(mobileDirectory, "native-gps-entry.js")],
+  entryPoints: [resolve(siteDirectory, "js/mobile_native-gps-entry.js")],
   bundle: true,
   outfile: resolve(webDirectory, "js/native-gps.js"),
   platform: "browser",
