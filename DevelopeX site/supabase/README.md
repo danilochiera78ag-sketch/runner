@@ -1,6 +1,6 @@
 # Supabase setup
 
-1. In Supabase, open **SQL Editor** and run `schema.sql` for a new setup. If the project already uses the earlier schema, run `migrations/20261206_progress_entries.sql`, `migrations/20261206_registered_user_count.sql`, `migrations/20261219_running_sessions.sql`, and `migrations/20261219_running_leaderboard_and_profiles.sql`. Confirm that the DevelopeX member tables have row-level security enabled. The existing `public.workout_sessions` table is left untouched.
+1. In Supabase, open **SQL Editor** and run `schema.sql` for a new setup. If the project already uses the earlier schema, run the applicable migrations, including `migrations/20261223_running_goals.sql` after `migrations/20261219_running_leaderboard_and_profiles.sql`. Confirm that the DevelopeX member tables have row-level security enabled. The existing `public.workout_sessions` table is left untouched.
 2. The Project URL `https://acmhvwpsicosqikyltye.supabase.co` is prefilled in `supabase-config.js`. In **Project Settings > API**, copy the publishable key (or legacy anon key) into its `anonKey` field.
 3. Never put a `service_role` key in this website. The browser only uses the publishable/anon key; RLS policies scope every row to `auth.uid()`.
 4. In **Authentication > URL Configuration**, set the production site URL and add `http://127.0.0.1:5500/**` to the redirect allow list for local testing. Add your production domain there as well.

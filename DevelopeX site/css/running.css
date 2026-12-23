@@ -2,9 +2,24 @@
 
 body.running-page {
   min-height: 100vh;
+  --bg: #0b1218;
+  --bg-secondary: #182631;
+  --lime: #c7fb52;
+  --white: #f4f7f8;
+  --muted: #b5c4cb;
+  --border: rgba(183, 209, 222, 0.14);
   background: var(--bg);
   color: var(--white);
   font-family: var(--font-body);
+}
+
+.running-page .running-panel,
+.running-page .running-card,
+.running-page .running-history-item,
+.running-page .milestone-card,
+.running-page .running-challenge-card,
+.running-page .running-program-card {
+  background: linear-gradient(145deg, rgba(20, 32, 42, .98), rgba(14, 23, 31, .98));
 }
 
 .nav-menu a.is-active {

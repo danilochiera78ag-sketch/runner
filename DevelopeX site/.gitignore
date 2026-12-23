@@ -1,0 +1,5 @@
+node_modules/
+mobile/www/
+/android/
+/ios/
+/capacitor-cordova-android-plugins/

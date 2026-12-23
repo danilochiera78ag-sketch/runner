@@ -221,7 +221,8 @@
     snapshotTimer: null,
     recoveredSession: null,
     countdownInProgress: false,
-    countdownPosition: null
+    countdownPosition: null,
+    wakeLock: null
   };
 
   function escapeHtml(value) {
@@ -879,6 +880,16 @@
       const action = state.pendingGpsAction;
       state.pendingGpsAction = null;
       stopWatch();
+      releaseScreenWakeLock();
+      if (state.countdownInProgress) {
+        state.countdownInProgress = false;
+        state.countdownPosition = null;
+        if (countdownEl) countdownEl.hidden = true;
+        resetLive();
+        setGps("Permesso negato", "weak");
+        setMessage("Permesso posizione revocato. Abilitalo nelle impostazioni per iniziare.", true);
+        return;
+      }
       if (action === "start" && !state.startedAt) {
         resetLive();
         setGps("Permesso negato", "weak");
@@ -892,6 +903,7 @@
         }
         window.clearInterval(state.timerId);
         state.timerId = null;
+        releaseScreenWakeLock();
         setMode("paused");
       } else if (state.mode === "running") {
         state.accumulatedMs += Math.max(0, Date.now() - state.runningSince);
@@ -971,9 +983,7 @@
       liveQuoteEl.textContent = `"${COACH_QUOTES[Math.floor(Math.random() * COACH_QUOTES.length)]}"`;
       speakMotivation("Corsa avviata. Buon allenamento!");
       if (fullscreenEl) fullscreenEl.hidden = false;
-      if ("wakeLock" in navigator) {
-        try { await navigator.wakeLock.request("screen"); } catch { /* Il browser non garantisce wake lock. */ }
-      }
+      await acquireScreenWakeLock();
       saveActiveSnapshot();
       window.clearInterval(state.snapshotTimer);
       state.snapshotTimer = window.setInterval(saveActiveSnapshot, 5000);
@@ -1072,6 +1082,29 @@
     state.timerId = window.setInterval(renderLive, 250);
   }
 
+  async function acquireScreenWakeLock() {
+    if (!("wakeLock" in navigator) || state.wakeLock) return;
+    try {
+      state.wakeLock = await navigator.wakeLock.request("screen");
+      state.wakeLock.addEventListener("release", () => {
+        state.wakeLock = null;
+      }, { once: true });
+    } catch {
+      state.wakeLock = null;
+    }
+  }
+
+  async function releaseScreenWakeLock() {
+    const lock = state.wakeLock;
+    state.wakeLock = null;
+    if (!lock || lock.released) return;
+    try {
+      await lock.release();
+    } catch {
+      state.wakeLock = null;
+    }
+  }
+
   async function runCountdown() {
     if (countdownEl) countdownEl.hidden = false;
     for (const value of ["3", "2", "1", "START!"]) {
@@ -1091,9 +1124,6 @@
       consent.focus();
       return;
     }
-    clearActiveSnapshot();
-    state.recoveredSession = null;
-    if (recoveryBanner) recoveryBanner.hidden = true;
     if (!navigator.geolocation && !window.DEVELOPEX_NATIVE_GPS?.isNative) {
       setMessage("Questo browser non supporta la geolocalizzazione GPS.", true);
       return;
@@ -1103,7 +1133,9 @@
       return;
     }
     ensureMap();
-    loadActiveSnapshot();
+    clearActiveSnapshot();
+    state.recoveredSession = null;
+    if (recoveryBanner) recoveryBanner.hidden = true;
     clearPreview();
     clearLayers(state.liveLines);
     clearLayers(state.liveKmMarkers);
@@ -1146,6 +1178,7 @@
     state.currentSpeedKmh = 0;
     state.pendingGpsAction = null;
     stopWatch();
+    releaseScreenWakeLock();
     window.clearInterval(state.timerId);
     state.timerId = null;
     setMode("paused");
@@ -1173,6 +1206,10 @@
     state.snapshotTimer = null;
     clearActiveSnapshot();
     stopWatch();
+    releaseScreenWakeLock();
+    state.countdownInProgress = false;
+    state.countdownPosition = null;
+    if (countdownEl) countdownEl.hidden = true;
     state.runningSince = null;
     state.pendingGpsAction = null;
     state.lastPoint = null;
@@ -1246,6 +1283,7 @@
     const stats = liveStats();
     const keep = !discard && (stats.seconds >= 5 || stats.km >= 0.02);
     stopWatch();
+    releaseScreenWakeLock();
     window.clearInterval(state.timerId);
     state.timerId = null;
 
@@ -1272,7 +1310,7 @@
       average_pace: formatPace(stats.pace),
       max_speed_kmh: Math.round(state.maxSpeedKmh * 100) / 100,
       weight_kg: currentWeight(),
-      route: compactRoute(state.route),
+      route: state.route.slice(),
       splits: state.splits.slice(),
       synced: false
     };
@@ -1479,6 +1517,7 @@
       ctx.fillText("Nessun dato registrato", 36, height / 2);
       return;
     }
+    const accent = getComputedStyle(document.body).getPropertyValue("--lime").trim() || "#b6cfb9";
     const numeric = values.map((value) => Number(value) || 0);
     let max = Math.max(...numeric, 1);
     let min = Math.min(...numeric, 0);
@@ -1487,7 +1526,7 @@
       min = Math.min(...numeric.filter((value) => value > 0), max);
     }
     const range = Math.max(1, max - min);
-    ctx.strokeStyle = "#b6cfb9";
+    ctx.strokeStyle = accent;
     ctx.lineWidth = 3;
     ctx.beginPath();
     numeric.forEach((value, index) => {
@@ -1496,7 +1535,7 @@
       if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.stroke();
-    ctx.fillStyle = "#b6cfb9";
+    ctx.fillStyle = accent;
     numeric.forEach((value, index) => {
       const x = 36 + (index * (width - 48) / Math.max(1, numeric.length - 1));
       const y = height - 20 - (((value - min) / range) * (height - 40));
@@ -1529,23 +1568,42 @@
     $("running-single-target").textContent = formatKm(singleGoal, singleGoal % 1 === 0 ? 0 : 1);
     $("running-single-progress").style.width = `${singlePct}%`;
 
-    const best5 = state.sessions
-      .filter((session) => Number(session.distance_km) >= 5)
-      .map((session) => Number(session.duration_seconds) * (5 / Number(session.distance_km)))
+    const bestSplitTime = (targetKm) => state.sessions
+      .filter((session) =>
+        Number(session.distance_km) >= targetKm &&
+        Array.isArray(session.splits) &&
+        session.splits.length >= targetKm &&
+        session.splits.slice(0, targetKm).every((split, index) => Number(split.km) === index + 1)
+      )
+      .map((session) => session.splits
+        .slice(0, targetKm)
+        .reduce((sum, split) => sum + Number(split.seconds || 0), 0))
+      .filter((seconds) => seconds > 0)
       .sort((a, b) => a - b)[0];
-    const best10 = state.sessions
-      .filter((session) => Number(session.distance_km) >= 10)
-      .map((session) => Number(session.duration_seconds) * (10 / Number(session.distance_km)))
-      .sort((a, b) => a - b)[0];
+    const best5 = bestSplitTime(5);
+    const best10 = bestSplitTime(10);
     $("running-best-5k").textContent = best5 ? formatTargetTime(best5) : "--";
     $("running-best-10k").textContent = best10 ? formatTargetTime(best10) : "--";
 
+    const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+    const weekBuckets = Array.from({ length: 8 }, (_, index) => {
+      const start = new Date(weekStart);
+      start.setDate(start.getDate() - ((7 - index) * 7));
+      const end = new Date(start);
+      end.setDate(end.getDate() + 7);
+      const runs = state.sessions.filter((session) => {
+        const date = new Date(session.started_at);
+        return date >= start && date < end;
+      });
+      return {
+        label: start.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit" }),
+        distance: runs.reduce((sum, session) => sum + Number(session.distance_km || 0), 0)
+      };
+    });
+    drawLineChart($("running-weekly-chart"), weekBuckets.map((week) => week.distance), weekBuckets.map((week) => week.label));
+
     const ordered = [...state.sessions].sort((a, b) => new Date(a.started_at) - new Date(b.started_at)).slice(-8);
-    drawLineChart(
-      $("running-weekly-chart"),
-      ordered.map((session) => Number(session.distance_km || 0)),
-      ordered.map((session) => new Date(session.started_at).toLocaleDateString("it-IT", { weekday: "short" }))
-    );
     const paceValues = ordered
       .map((session) => Number(session.duration_seconds) / Math.max(Number(session.distance_km), 0.01) / 60)
       .filter((pace) => Number.isFinite(pace) && pace > 0);
@@ -1556,12 +1614,29 @@
       true
     );
 
-    const monthChallenge = Math.min(100, Math.round(monthKm / 50 * 100));
-    const totalKm = state.sessions.reduce((sum, session) => sum + Number(session.distance_km || 0), 0);
+    const monthBuckets = Array.from({ length: 6 }, (_, index) => {
+      const offset = 5 - index;
+      const start = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      const end = new Date(now.getFullYear(), now.getMonth() - offset + 1, 1);
+      const runs = state.sessions.filter((session) => {
+        const date = new Date(session.started_at);
+        return date >= start && date < end;
+      });
+      return {
+        label: start.toLocaleDateString("it-IT", { month: "short" }),
+        distance: runs.reduce((sum, session) => sum + Number(session.distance_km || 0), 0),
+        calories: runs.reduce((sum, session) => sum + Number(session.calories || 0), 0)
+      };
+    });
+    drawLineChart($("running-monthly-chart"), monthBuckets.map((month) => month.distance), monthBuckets.map((month) => month.label));
+    drawLineChart($("running-calories-chart"), monthBuckets.map((month) => month.calories), monthBuckets.map((month) => month.label));
+
+    const maxSingleRun = Math.max(...state.sessions.map((session) => Number(session.distance_km || 0)), 0);
     const challenges = [
-      { title: "Challenge 5 KM", target: 5, value: Math.max(...state.sessions.map((session) => Number(session.distance_km || 0)), 0), unit: "km", text: "Completa una corsa da 5 km." },
-      { title: "Challenge 10 KM", target: 10, value: Math.max(...state.sessions.map((session) => Number(session.distance_km || 0)), 0), unit: "km", text: "Completa una corsa da 10 km." },
-      { title: "Challenge 50 KM", target: 50, value: monthKm, unit: "km", text: "Raggiungi 50 km nel mese corrente." }
+      { title: "Challenge 5 KM", target: 5, value: maxSingleRun, unit: "km", text: "Completa una corsa da 5 km." },
+      { title: "Challenge 10 KM", target: 10, value: maxSingleRun, unit: "km", text: "Completa una corsa da 10 km." },
+      { title: "Challenge 50 KM", target: 50, value: monthKm, unit: "km", text: "Raggiungi 50 km nel mese corrente." },
+      { title: "Challenge 100 KM", target: 100, value: monthKm, unit: "km", text: "Raggiungi 100 km nel mese corrente." }
     ];
     $("running-challenges-grid").innerHTML = challenges.map((challenge) => {
       const pct = Math.min(100, Math.round(challenge.value / challenge.target * 100));
@@ -1574,27 +1649,17 @@
       </article>`;
     }).join("");
 
-    const completedRuns = state.sessions.length;
     const programs = [
-      { title: "Principiante 5 KM", duration: "8 settimane", level: "3 uscite/settimana", detail: "Costruisci volume graduale con corsa facile e recupero." },
-      { title: "Intermedio 10 KM", duration: "10 settimane", level: "4 uscite/settimana", detail: "Alterna corsa continua, ritmo controllato e recupero." },
-      { title: "Mezza maratona", duration: "12 settimane", level: "4 uscite/settimana", detail: "Progressione verso 21,1 km con fondo lungo crescente." },
-      { title: "Maratona", duration: "16 settimane", level: "5 uscite/settimana", detail: "Costruzione completa di volume, ritmo e resistenza." }
+      { title: "Principiante 5 KM", duration: "8 settimane", level: "3 uscite/settimana", detail: "Alterna corsa facile e camminata, con recupero tra le sessioni. Fondo lungo progressivo fino a 5 km." },
+      { title: "Intermedio 10 KM", duration: "10 settimane", level: "4 uscite/settimana", detail: "Corsa facile, intervalli controllati, ritmo costante e fondo progressivo. Inserisci un giorno di recupero." },
+      { title: "Mezza maratona", duration: "12 settimane", level: "4 uscite/settimana", detail: "Alterna fondo facile, lavoro di ritmo e uscita lunga settimanale. Aumenta il carico gradualmente." },
+      { title: "Maratona", duration: "16 settimane", level: "5 uscite/settimana", detail: "Pianifica corsa facile, qualità, recupero e fondo lungo progressivo; riduci il carico prima della gara." }
     ];
-    $("running-programs-grid").innerHTML = programs.map((program, index) => {
-      const progress = index === 0
-        ? Math.min(100, Math.round(completedRuns / 8 * 100))
-        : index === 1
-          ? Math.min(100, Math.round(totalKm / 80 * 100))
-          : index === 2
-            ? Math.min(100, Math.round(totalKm / 250 * 100))
-            : Math.min(100, Math.round(totalKm / 500 * 100));
+    $("running-programs-grid").innerHTML = programs.map((program) => {
       return `<article class="running-program-card">
         <span class="running-section-label">${program.duration} · ${program.level}</span>
         <h3>${escapeHtml(program.title)}</h3>
         <p>${escapeHtml(program.detail)}</p>
-        <strong>${progress}%</strong>
-        <div class="running-linear-progress"><div style="width:${progress}%"></div></div>
       </article>`;
     }).join("");
   }
@@ -1843,6 +1908,29 @@
     renderSummaryAndGoal();
   }
 
+  async function fetchSessionRows(client, userId, includeExtendedColumns) {
+    const columns = includeExtendedColumns
+      ? "id, client_session_id, title, notes, started_at, duration_seconds, distance_km, calories, average_speed_kmh, average_pace, max_speed_kmh, weight_kg, route, splits"
+      : "id, client_session_id, started_at, duration_seconds, distance_km, calories, average_speed_kmh, average_pace, max_speed_kmh, weight_kg, route";
+    const rows = [];
+    const pageSize = 500;
+    let offset = 0;
+
+    while (true) {
+      const { data, error } = await client
+        .from(SESSIONS_TABLE)
+        .select(columns)
+        .eq("user_id", userId)
+        .order("started_at", { ascending: false })
+        .range(offset, offset + pageSize - 1);
+
+      if (error) return { data: rows, error };
+      rows.push(...(data || []));
+      if (!data || data.length < pageSize) return { data: rows, error: null };
+      offset += pageSize;
+    }
+  }
+
   async function loadRemote() {
     updateAuthBanner();
     loadStore();
@@ -1861,21 +1949,11 @@
 
     await loadProfileRemote();
 
-    let query = await client
-      .from(SESSIONS_TABLE)
-      .select("id, client_session_id, title, notes, started_at, duration_seconds, distance_km, calories, average_speed_kmh, average_pace, max_speed_kmh, weight_kg, route, splits")
-      .eq("user_id", user.id)
-      .order("started_at", { ascending: false })
-      .limit(100);
+    let query = await fetchSessionRows(client, user.id, state.extendedColumnsSupported);
 
     if (query.error && isMissingColumnError(query.error)) {
       state.extendedColumnsSupported = false;
-      query = await client
-        .from(SESSIONS_TABLE)
-        .select("id, client_session_id, started_at, duration_seconds, distance_km, calories, average_speed_kmh, average_pace, max_speed_kmh, weight_kg, route")
-        .eq("user_id", user.id)
-        .order("started_at", { ascending: false })
-        .limit(100);
+      query = await fetchSessionRows(client, user.id, false);
     }
 
     if (query.error) {
@@ -2072,7 +2150,7 @@
     state.reachedKcal = new Set(snapshot.reachedKcal || []);
     state.reachedMin = new Set(snapshot.reachedMin || []);
     state.lastPoint = null;
-    state.runningSince = Date.now();
+    state.runningSince = null;
     state.pendingGpsAction = "resume";
     setMode("locating");
     recoveryBanner.hidden = true;
@@ -2104,6 +2182,10 @@
     if (document.visibilityState !== "visible" || state.mode !== "running") return;
     state.lastPoint = null;
     state.currentSpeedKmh = 0;
+    if (state.watchIsNative) {
+      renderLive();
+      return;
+    }
     stopWatch();
     startWatch();
     renderLive();
@@ -2117,6 +2199,7 @@
   }, 14000);
 
   loadStore();
+  loadActiveSnapshot();
   updateAuthBanner();
   ensureMap();
   setMode("ready");

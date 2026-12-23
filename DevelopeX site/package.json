@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
+    "add:android": "cap add android",
+    "add:ios": "cap add ios",
     "sync:android": "npm run build:web && cap sync android",
     "sync:ios": "npm run build:web && cap sync ios"
   },

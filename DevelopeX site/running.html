@@ -21,7 +21,8 @@
   <meta name="twitter:image" content="https://www.developex.it/images/service-outdoor.jpg">
 
   <title>Running | DevelopeX</title>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="running-manifest.json">
+  <link rel="icon" href="images/icon-192.png" type="image/png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +31,7 @@
   <link rel="stylesheet" href="css/style.css?v=20261219-2">
   <link rel="stylesheet" href="css/running-leaderboard.css?v=20261219-2">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="css/running.css?v=20261219-2">
+  <link rel="stylesheet" href="css/running.css?v=20261223-1">
 </head>
 <body class="running-page" data-page-title="title_running">
   <header class="header" id="header">
@@ -435,6 +436,14 @@
             <div class="running-section-header"><h3>Passo medio</h3></div>
             <canvas id="running-pace-chart" role="img" aria-label="Grafico andamento del passo"></canvas>
           </article>
+          <article class="running-card running-chart-card">
+            <div class="running-section-header"><h3>Chilometri mensili</h3></div>
+            <canvas id="running-monthly-chart" role="img" aria-label="Grafico chilometri mensili"></canvas>
+          </article>
+          <article class="running-card running-chart-card">
+            <div class="running-section-header"><h3>Calorie mensili stimate</h3></div>
+            <canvas id="running-calories-chart" role="img" aria-label="Grafico calorie mensili"></canvas>
+          </article>
         </div>
       </section>
 
@@ -615,7 +624,7 @@
   <script src="js/registered-users.js"></script>
   <script src="js/running-leaderboard.js?v=20261219" defer></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="js/running.js?v=20261219" defer></script>
+  <script src="js/running.js?v=20261223-1" defer></script>
   <script src="js/script.js?v=20261219" defer></script>
 </body>
 </html>

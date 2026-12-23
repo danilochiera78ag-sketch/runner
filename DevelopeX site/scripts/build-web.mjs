@@ -1,12 +1,11 @@
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
-const siteDirectory = scriptDirectory;
-const mobileDirectory = scriptDirectory;
-const webDirectory = resolve(mobileDirectory, "www");
+const siteDirectory = resolve(scriptDirectory, "..");
+const webDirectory = resolve(siteDirectory, "mobile", "www");
 const siteFiles = [
   "index.html",
   "privacy.html",
@@ -14,12 +13,14 @@ const siteFiles = [
   "sviluppo-x-casa.html",
   "sviluppo-x2.html",
   "manifest.json",
+  "running-manifest.json",
   "sw.js",
   "css",
   "images",
   "js"
 ];
 
+await rm(webDirectory, { recursive: true, force: true });
 await mkdir(webDirectory, { recursive: true });
 for (const entry of siteFiles) {
   await cp(resolve(siteDirectory, entry), resolve(webDirectory, entry), {
